@@ -1,104 +1,66 @@
-# Schwab Market Data API Application
+# Schwab Market Analysis
 
-This application allows users to fetch real-time stock quotes and market data using the Schwab API.
+Python tooling to authenticate with Schwab and fetch real-time quotes plus market metrics for research and analysis.
 
 ## Features
 
-- Real-time stock quote retrieval
-- Historical price data analysis
-- Advanced stock metrics calculation, including:
-  - Moving averages
-  - Price channels
-  - Volume analysis
-  - Volatility metrics
-  - Value metrics
+- OAuth2 token flow (`get_token.py`)
+- Real-time quote retrieval (`get_market_data.py`)
+- Historical price helpers
+- Metrics: moving averages, price channels, volume, volatility, value stats
+- Typo-aware symbol handling (e.g. `APPL` → `AAPL`)
+
+## Stack
+
+`Python 3.11+` · Schwab Market Data API
 
 ## Prerequisites
 
-- Python 3.11+
-- Active Schwab Brokerage Account (Make sure you're signed up for individual brokerage account)
-- Schwab Developer API Credentials (Approved for Market Data Production API)
+- Active Schwab brokerage account
+- Schwab Developer credentials approved for Market Data Production API
 
 ## Setup
 
-1. Clone the repository
-2. Create a virtual environment:
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-`python -m venv venv`
-`source venv/bin/activate # On Windows: venv\Scripts\activate`
+Create a `.env` file:
 
-3. Install dependencies:
-
-`pip install -r requirements.txt`
-
-4. Create a `.env` file using `.env.template` as a guide:
-   env
-
-`SCHWAB_CLIENT_ID=your_client_id_here`
-`SCHWAB_CLIENT_SECRET=your_client_secret_here`
-`SCHWAB_REDIRECT_URI=your_redirect_uri_here`
+```env
+SCHWAB_CLIENT_ID=your_client_id
+SCHWAB_CLIENT_SECRET=your_client_secret
+SCHWAB_REDIRECT_URI=your_redirect_uri
+```
 
 ## Usage
 
-### 1. Authentication (`get_token.py`) (tokens last 30 minutes)
+### 1. Authenticate
 
-This script handles OAuth2 authentication with Schwab's API:
-
-- Generates authentication URL
-- Handles the OAuth2 flow
-- Saves access tokens for API requests
-
-To authenticate:
+```bash
 python get_token.py
+```
 
-- Follow the URL provided
-- Login to your Schwab account
-- Copy and paste the redirect URL when prompted
+Follow the URL, sign in, paste the redirect URL when prompted. Tokens last ~30 minutes.
 
-### 2. Fetching Stock Data (`get_market_data.py`)
+### 2. Fetch quotes
 
-This script fetches and displays stock quotes:
+```bash
+python get_market_data.py
+```
 
-- Real-time stock prices
-- Company information
-- Market data metrics
-- Formatted display of stock information
+Enter a symbol (e.g. `AAPL`) or `quit` to exit.
 
-To get stock quotes:
+## Security
 
-`python get_market_data.py`
-
-- Enter a stock symbol (e.g., 'AAPL' for Apple)
-- View formatted stock data
-- Type 'quit' to exit
-
-## Data Display
-
-The application shows:
-
-- Company name
-- Current stock price
-- Price change and percentage
-- Day's trading range
-- Trading volume
-- P/E ratio
-- Dividend yield
-- Exchange information
-
-## Error Handling
-
-- Handles invalid stock symbols
-- Common typo detection (e.g., 'APPL' → 'AAPL')
-- API connection errors
-- Authentication failures
-
-## Security Notes
-
-- Never commit `.env` file or `tokens.json`
-- Keep your API credentials secure
-- Refresh tokens every 30 minutes
-- Recommended to run in a secure, private environment
+- Never commit `.env` or `tokens.json`
+- Refresh tokens as needed
+- Use only in a private environment
 
 ## Disclaimer
 
-This tool is for informational purposes only. Always conduct your own research and consult financial advisors before making investment decisions.
+Informational tooling only — not investment advice.
+
+Related: [Schwab-API-with-Streamlit](https://github.com/fahrudin216/Schwab-API-with-Streamlit)
